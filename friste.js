@@ -1,100 +1,213 @@
+
 let boxes = document.querySelectorAll(".box");
-let resetGameBtn =document.querySelector("#reset");
-let GameBtn=document.querySelector("#newBtn");
-let msgContainer=document.querySelector(".msg-container");
-let msg=document.querySelector("#msg");
-let turnO= true;
-const winPattern=[
-    [0,1,2],
-    [3,4,5],
-    [6,7,8],
-    [0,3,6],
-    [1,4,7],
-    [2,5,8],
-    [0,4,8],
-    [2,4,6],
+
+let resetGameBtn = document.querySelector("#reset");
+let newGameBtn = document.querySelector("#newBtn");
+
+let msgContainer = document.querySelector(".msg-container");
+let msg = document.querySelector("#msg");
+
+let turnO = true;
+let gameOver = false;
+
+const winPattern = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+
+    [0, 4, 8],
+    [2, 4, 6]
 ];
 
+
+// Reset Game
 const resetGame = () => {
+
     turnO = true;
+    gameOver = false;
+
     enableBoxes();
+
     msgContainer.classList.add("hide");
-}
-boxes.forEach((box) =>{
-    box.addEventListener(("click"), ()=>{
-        console.log("box was a click");
-        if(turnO===true){
-            box.innerText ="O";
-            turnO=false;
+};
+
+
+// Box Click
+boxes.forEach((box) => {
+
+    box.addEventListener("click", () => {
+
+        if (gameOver) {
+            return;
         }
-        else{
-            box.innerText ="x";
-             turnO=true;
+
+        if (turnO) {
+
+            box.innerText = "O";
+            turnO = false;
+
+        } else {
+
+            box.innerText = "X";
+            turnO = true;
+
         }
+
         box.disabled = true;
 
-        checwinner();
-    })
-})
-const disableBoxes =() =>{
-    for(let box of boxes){
+        checkWinner();
+
+    });
+
+});
+
+
+// Disable all boxes
+const disableBoxes = () => {
+
+    for (let box of boxes) {
         box.disabled = true;
     }
-}
-const enableBoxes =() =>{
-    for(let box of boxes){
+
+};
+
+
+// Enable all boxes
+const enableBoxes = () => {
+
+    for (let box of boxes) {
+
         box.disabled = false;
-        box.innerText="";
+        box.innerText = "";
+
     }
-}
+
+};
+
+
+// Show Winner
 const showWinner = (winner) => {
-    msg.innerText = `🎉 Congratulations!\nWinner is: ${winner}`;
+
+    gameOver = true;
+
+    msg.innerText = `🎉 Congratulations!
+
+Winner is: ${winner}`;
+
     msgContainer.classList.remove("hide");
+
     disableBoxes();
 
+    // Confetti
     const duration = 3000;
     const animationEnd = Date.now() + duration;
 
     (function frame() {
-        // नीचे बायाँ कोना
+
         confetti({
             particleCount: 8,
             angle: 60,
             spread: 80,
             startVelocity: 60,
-            origin: { x: 0, y: 1 }
+            origin: {
+                x: 0,
+                y: 1
+            }
         });
 
-        // नीचे दायाँ कोना
         confetti({
             particleCount: 8,
             angle: 120,
             spread: 80,
             startVelocity: 60,
-            origin: { x: 1, y: 1 }
+            origin: {
+                x: 1,
+                y: 1
+            }
         });
 
         if (Date.now() < animationEnd) {
             requestAnimationFrame(frame);
         }
-    })();
-}
 
-const checwinner = () =>{
-    for(let pattern of winPattern){
+    })();
+
+};
+
+
+// Draw
+const showDraw = () => {
+
+    gameOver = true;
+
+    msg.innerText = "😐 Game Draw!";
+
+    msgContainer.classList.remove("hide");
+
+    disableBoxes();
+
+};
+
+
+// Check Winner
+const checkWinner = () => {
+
+    for (let pattern of winPattern) {
+
         let pos1val = boxes[pattern[0]].innerText;
         let pos2val = boxes[pattern[1]].innerText;
         let pos3val = boxes[pattern[2]].innerText;
-        if(pos1val!=""&&pos2val!=""&&pos3val!=""){
-            if(pos1val===pos2val&&pos2val==pos3val){
-                console.log("winner",pos1val);
+
+        if (
+            pos1val !== "" &&
+            pos2val !== "" &&
+            pos3val !== ""
+        ) {
+
+            if (
+                pos1val === pos2val &&
+                pos2val === pos3val
+            ) {
+
+                console.log("Winner:", pos1val);
+
                 showWinner(pos1val);
+
+                return;
+
             }
+
         }
 
-    
-    
     }
+
+
+    // Check Draw
+    let allFilled = true;
+
+    for (let box of boxes) {
+
+        if (box.innerText === "") {
+            allFilled = false;
+            break;
+        }
+
+    }
+
+    if (allFilled) {
+        showDraw();
+    }
+
 };
+
+
+// Buttons
 resetGameBtn.addEventListener("click", resetGame);
-GameBtn.addEventListener("click", resetGame);
+
+newGameBtn.addEventListener("click", resetGame);
+
+
