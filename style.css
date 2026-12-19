@@ -1,3 +1,261 @@
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+
+
+background-color: darkkhaki;
+
+text-align: center;
+
+font-family: Arial, sans-serif;
+
+min-height: 100vh;
+
+
+}
+
+/* Heading */
+
+h1 {
+
+
+margin-top: 20px;
+
+color: darkslategrey;
+
+font-size: 40px;
+
+
+}
+
+/* Game Container */
+
+.container {
+
+
+min-height: 75vh;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+
+}
+
+/* Game Board */
+
+#game {
+
+
+height: 70vmin;
+
+width: 70vmin;
+
+display: flex;
+
+flex-wrap: wrap;
+
+justify-content: center;
+
+align-content: center;
+
+gap: 2vmin;
+
+
+}
+
+/* Game Boxes */
+
+.box {
+
+
+height: 20vmin;
+
+width: 20vmin;
+
+border-radius: 1rem;
+
+border: none;
+
+box-shadow:
+    0 0 1rem rgba(0, 0, 0, 0.3);
+
+font-size: 8vmin;
+
+font-weight: bold;
+
+color: brown;
+
+background-color: chocolate;
+
+cursor: pointer;
+
+transition: 0.2s;
+
+
+}
+
+/* Box Hover */
+
+.box:hover:not(:disabled) {
+
+
+transform: scale(1.05);
+
+background-color: peru;
+
+
+}
+
+/* Disabled Box */
+
+.box:disabled {
+
+
+cursor: not-allowed;
+
+
+}
+
+/* Buttons */
+
+#reset,
+#newBtn {
+
+
+padding: 1rem 1.5rem;
+
+font-size: 1.25rem;
+
+background-color: darkslategrey;
+
+color: darkgoldenrod;
+
+border: none;
+
+border-radius: 1rem;
+
+cursor: pointer;
+
+font-weight: bold;
+
+transition: 0.3s;
+
+}
+
+/* Button Hover */
+
+#reset:hover,
+#newBtn:hover {
+
+
+background-color: black;
+
+transform: scale(1.05);
+
+
+}
+
+/* Winner Container */
+
+.msg-container {
+
+
+min-height: 30vmin;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+gap: 2rem;
+
+
+}
+
+/* Winner Message */
+
+#msg {
+
+
+color: cornsilk;
+
+font-size: 6vmin;
+
+white-space: pre-line;
+
+font-weight: bold;
+
+
+}
+
+/* Hide */
+
+.hide {
+
+
+display: none;
+
+
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+h1 {
+
+    font-size: 30px;
+
+    margin-top: 15px;
+}
+
+
+#game {
+
+    height: 90vmin;
+
+    width: 90vmin;
+}
+
+
+.box {
+
+    height: 26vmin;
+
+    width: 26vmin;
+
+    font-size: 10vmin;
+}
+
+
+#msg {
+
+    font-size: 8vmin;
+}
+
+
+#reset,
+#newBtn {
+
+    font-size: 1rem;
+
+    padding: 0.8rem 1.2rem;
+}
+
+} */
+/* ================================
+   TIC TAC TOE - MODERN UI/UX
+================================ */
 
 * {
     margin: 0;
@@ -6,80 +264,234 @@
 }
 
 body {
-    background-color: darkkhaki;
-    text-align: center;
-    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at top left, #3730a3, transparent 35%),
+        radial-gradient(circle at bottom right, #0ea5e9, transparent 35%),
+        linear-gradient(135deg, #020617, #111827);
+
+    color: white;
+    overflow-x: hidden;
 }
+
+/* Background Glow */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::before {
+    background: #6366f1;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #06b6d4;
+    bottom: -100px;
+    right: -100px;
+}
+
+
+/* ================================
+   HEADING
+================================ */
 
 h1 {
-    margin-top: 20px;
-    color: darkslategrey;
+    margin-top: 55px;
+    margin-bottom: 30px;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #67e8f9,
+        #a5b4fc
+    );
+
+    /* -webkit-background-clip: text; */
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 30px rgba(103, 232, 249, 0.2);
 }
+
+
+/* ================================
+   GAME CONTAINER
+================================ */
 
 .container {
-    min-height: 75vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 20px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
 }
+
+
+/* ================================
+   GAME BOARD
+================================ */
 
 #game {
-    height: 70vmin;
-    width: 70vmin;
+    width: min(85vw, 450px);
+    aspect-ratio: 1 / 1;
 
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 
-    justify-content: center;
-    align-content: center;
+    padding: 12px;
 
-    gap: 2vmin;
+    border-radius: 24px;
+
+    background: rgba(15, 23, 42, 0.8);
 }
+
+
+/* ================================
+   GAME BOX
+================================ */
 
 .box {
-    height: 20vmin;
-    width: 20vmin;
-
-    border-radius: 1rem;
     border: none;
+    border-radius: 18px;
 
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0.04)
+        );
 
-    font-size: 8vmin;
-    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 
-    color: brown;
-    background-color: chocolate;
+    color: white;
+
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    font-weight: 800;
 
     cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.08),
+        0 8px 20px rgba(0,0,0,0.2);
 }
 
-.box:disabled {
-    cursor: not-allowed;
+
+/* Hover */
+
+.box:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(99,102,241,0.35),
+            rgba(6,182,212,0.2)
+        );
+
+    box-shadow:
+        0 10px 30px rgba(34,211,238,0.18);
 }
 
-#reset,
-#newBtn {
-    padding: 1rem 1.5rem;
 
-    font-size: 1.25rem;
+/* Click */
 
-    background-color: darkslategrey;
-    color: darkgoldenrod;
+.box:active {
+    transform: scale(0.94);
+}
+
+
+/* ================================
+   RESET BUTTON
+================================ */
+
+#reset {
+    margin-top: 30px;
+
+    padding: 14px 35px;
 
     border: none;
-    border-radius: 1rem;
+    border-radius: 50px;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: white;
 
     cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6366f1,
+            #06b6d4
+        );
+
+    box-shadow:
+        0 10px 30px rgba(6, 182, 212, 0.25);
+
+    transition: all 0.25s ease;
 }
 
-#reset:hover,
-#newBtn:hover {
-    background-color: black;
+
+#reset:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 15px 35px rgba(6, 182, 212, 0.4);
 }
+
+
+#reset:active {
+    transform: scale(0.95);
+}
+
+
+/* ================================
+   WINNER MESSAGE
+================================ */
 
 .msg-container {
-    min-height: 30vmin;
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
 
     display: flex;
     flex-direction: column;
@@ -87,34 +499,187 @@ h1 {
     justify-content: center;
     align-items: center;
 
-    gap: 2rem;
+    gap: 25px;
+
+    padding: 30px;
+
+    background:
+        rgba(2, 6, 23, 0.75);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 }
 
-#msg {
-    color: cornsilk;
-    font-size: 6vmin;
-    white-space: pre-line;
-}
+
+/* Hide */
 
 .hide {
     display: none;
 }
 
-/* Mobile */
-@media (max-width: 500px) {
 
-    #game {
-        height: 90vmin;
-        width: 90vmin;
+/* Winner Card */
+
+.msg-container::before {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background: #6366f1;
+
+    filter: blur(100px);
+
+    opacity: 0.25;
+
+    z-index: -1;
+}
+
+
+/* Winner Text */
+#msg {
+    min-width: 280px;
+    min-height: 100px;
+
+    padding: 25px 40px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    backdrop-filter: blur(20px);
+
+    color: white;
+    font-size: clamp(2rem, 7vw, 4rem);
+    font-weight: 800;
+
+    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    animation: winnerPop 0.5s ease;
+}
+
+@keyframes winnerPop {
+
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
     }
 
-    .box {
-        height: 26vmin;
-        width: 26vmin;
+    70% {
+        transform: scale(1.08);
     }
 
-    #msg {
-        font-size: 8vmin;
+    100% {
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
+
+/* New Game */
+
+#newBtn {
+    padding: 15px 35px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 1rem;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3);
+
+    transition: 0.25s ease;
+}
+
+
+#newBtn:hover {
+    transform: translateY(-3px) scale(1.05);
+
+    background: #67e8f9;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    h1 {
+        margin-top: 35px;
+        margin-bottom: 20px;
+
+        letter-spacing: 1px;
+    }
+
+    .container {
+        padding: 12px;
+
+        border-radius: 22px;
+    }
+
+    #game {
+        width: 88vw;
+        max-width: 380px;
+
+        gap: 8px;
+        padding: 8px;
+
+        border-radius: 18px;
+    }
+
+    .box {
+        border-radius: 14px;
+    }
+
+    #reset {
+        margin-top: 22px;
+
+        padding: 12px 28px;
+    }
+
+    #msg {
+        padding: 22px 25px;
+    }
+}
+
+
+/* ================================
+   SMALL PHONES
+================================ */
+
+@media (max-width: 380px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    #game {
+        width: 92vw;
+    }
+
+    .box {
+        font-size: 2.5rem;
+    }
+}
